@@ -1,0 +1,25 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace KM_Shop.Models
+{
+    public class FAQ
+    {
+        [Key]
+        public int Id { get; set; }
+
+        [Required]
+        [MaxLength(500)]
+        public string Question { get; set; } = string.Empty;
+
+        [Required]
+        public string Answer { get; set; } = string.Empty;
+
+        public int SortOrder { get; set; } = 0;
+
+        public bool IsActive { get; set; } = true;
+
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+        public DateTime? UpdatedAt { get; set; }
+    }
+}

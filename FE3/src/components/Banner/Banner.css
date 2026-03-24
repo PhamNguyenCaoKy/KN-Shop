@@ -1,0 +1,238 @@
+.banner-section {
+  width: 100%;
+  margin-top: 2.5rem;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+/* Banner container for Homepage - centered with max-width */
+.banner-container-home {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  
+}
+
+/* Banner container - matches products-layout width (from filter sidebar to end of products) */
+.banner-section.banner-content-width {
+  padding: 0;
+}
+
+.banner-section.banner-content-width .banner-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2rem;
+}
+
+/* Banner category spans from start of filter sidebar to end of products */
+.banner-section.banner-content-width .banner-carousel-container,
+.banner-section.banner-content-width .banner-content {
+  grid-column: 1 / -1; /* Span from column 1 to last column */
+}
+
+.banner-link {
+  text-decoration: none;
+  display: block;
+  width: 100%;
+}
+
+.banner-content {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease;
+  background: transparent;
+  /* Banner height: 320px on desktop */
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.banner-link .banner-content {
+  cursor: pointer;
+}
+
+.banner-link:hover .banner-content {
+  transform: scale(1.02);
+}
+
+.banner-content img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+/* Carousel Styles */
+.banner-carousel {
+  position: relative;
+}
+
+.banner-carousel-container {
+  position: relative;
+  width: 100%;
+}
+
+.banner-nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 28px;
+  font-weight: bold;
+  color: #1a1a1a;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.banner-nav-button:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.banner-nav-button:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.banner-nav-prev {
+  left: 20px;
+}
+
+.banner-nav-next {
+  right: 20px;
+}
+
+.banner-indicators {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.banner-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.banner-indicator:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: scale(1.2);
+}
+
+.banner-indicator.active {
+  background: rgba(255, 255, 255, 1);
+  width: 24px;
+  border-radius: 5px;
+}
+
+@media (max-width: 1200px) {
+  .banner-section.banner-content-width .banner-container {
+    grid-template-columns: 250px 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .banner-content {
+    height: 280px;
+  }
+}
+
+@media (max-width: 992px) {
+  .banner-section.banner-content-width .banner-container {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .banner-section.banner-content-width .banner-carousel-container,
+  .banner-section.banner-content-width .banner-content {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .banner-content {
+    height: 240px;
+  }
+
+  .banner-nav-button {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+  }
+
+  .banner-nav-prev {
+    left: 10px;
+  }
+
+  .banner-nav-next {
+    right: 10px;
+  }
+
+  .banner-indicators {
+    bottom: 15px;
+  }
+
+  .banner-section.banner-content-width .banner-container {
+    padding: 0 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner-content {
+    height: 200px;
+  }
+
+  .banner-nav-button {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+
+  .banner-nav-prev {
+    left: 8px;
+  }
+
+  .banner-nav-next {
+    right: 8px;
+  }
+
+  .banner-indicator {
+    width: 8px;
+    height: 8px;
+  }
+
+  .banner-indicator.active {
+    width: 20px;
+  }
+}
+
