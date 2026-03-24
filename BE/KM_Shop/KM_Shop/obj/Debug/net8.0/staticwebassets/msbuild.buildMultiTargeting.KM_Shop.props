@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\KM_Shop.props" />
-</Project>
